@@ -1,0 +1,100 @@
+# Histórico de versões da Ponte do Celular
+
+Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da versão mais nova vem primeiro e é a que aparece como «Novidades» no README do repositório de APKs** (o fluxo de publicação lê este arquivo: ver `tools/release/gerar_readme_versoes.py`). Escreva sempre a seção da versão ANTES de criar a tag.
+
+Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
+
+## 0.25.0 — 30/11/2026 — Palavra de ativação e atalhos de voz sem abrir o app
+
+**Novo**
+- **Palavra de ativação** (Ajustes > Voz): você escolhe a frase (padrão «ei ponte») e a Ponte passa a ouvir em segundo plano. Se uma fala **começa** com a frase, a conversa por voz começa; se o pedido vier junto («ei ponte, abre o Spotify»), ele já vai com a frase.
+- **Ouve só dentro do celular.** Na espera, a Ponte usa apenas o reconhecimento de voz do próprio aparelho (Android 13 ou mais, com o pacote de português): nada do que se fala sem querer vai para a internet, e cada fala é conferida e descartada. Sem esse reconhecimento a espera nem começa e a tela explica o que falta.
+- **Por padrão ouve só com a tela acesa** (gasta pouca bateria); há um interruptor para ouvir também com a tela apagada.
+- **Atalhos que não gastam bateria:** botão **«Falar com a Ponte»** nas Configurações rápidas, atalho ao segurar o ícone, e o interruptor **«Ao abrir a Ponte, já conversar por voz»** (para a Bixby ou o botão lateral só precisarem abrir o app).
+- **Guia:** novo tutorial «Chamar a Ponte pela voz (Samsung)», com a Bixby (Hi Bixby) e a frase de ativação própria da Samsung nos modelos que a têm.
+- Depois de reiniciar o celular a palavra de ativação desliga (o Android só deixa o microfone ligar com um toque seu): a Ponte deixa uma notificação «Toque para ligar».
+
+**Segurança**
+- Quem está perto do celular também pode dizer a frase. Por isso **todo pedido que chega por voz de ativação pede o seu Aprovar no celular**, em qualquer nível de acesso e mesmo dentro da janela de aprovação.
+- A notificação «A Ponte está ouvindo» fica sempre à vista, com o botão Parar.
+
+**Ainda não provado:** nada disso foi testado num aparelho Samsung de verdade (só nos testes automáticos e no emulador). O ponto mais incerto é o reconhecimento sem internet existir e funcionar em português no seu modelo.
+
+## 0.24.0 — 30/11/2026 — Seletor de IA, tutorial da Alexa com imagens e guia do iPhone
+
+- **Seletor de IA no alto do chat:** «OpenRouter» (a Ponte responde sozinha, com a sua chave, e tem a conversa por voz) ou «ChatGPT (app)» (abre o app do ChatGPT com o pedido pronto; o app não tem API, então o envio e o «Copiar» são seus).
+- **Tutorial da Alexa com imagens:** os 13 passos agora têm figura e instruções numeradas que batem com os números verdes. Os passos 1 e 8 usam prints reais da Ponte; os do console da Amazon e da Echo são **ilustrações** (a tela real pode ter pequenas diferenças).
+- **Guia do iPhone** (`docs/IPHONE.md` no código): o iOS não deixa um app tocar na tela de outro app, então só uma «Ponte Assistente» (chat, voz e OpenRouter) é possível lá.
+
+## 0.23.0 — 30/11/2026 — Conversa por voz mãos livres e captura de tela com permissão
+
+- **Conversar por voz:** botão do fone no chat. A Ponte ouve, entrega à IA, **fala a resposta** e volta a ouvir, sem você tocar em nada. Para por «tchau», pelo botão Parar, por silêncio ou em 30 minutos. Nada é aprovado por voz.
+- **Captura de tela virou uma permissão** (Início ou Ajustes > Permissões): vem **desligada**, liga com o seu desbloqueio e desliga na hora. Desligada, nenhum print acontece, nem aprovado. Depois de atualizar, é preciso ligar uma vez para o `print` voltar.
+
+## 0.22.3 — 29/11/2026 — A IA tem mais iniciativa
+
+- O guia e as instruções do conector ensinam a IA a **não repetir o mesmo toque** quando a tela não muda: ver o que está por cima, rolar, esperar, usar o print.
+- O resultado de um toque avisa «a tela NÃO mudou depois do toque».
+- A IA aprende a juntar todos os passos numa chamada só (uma aprovação), sem relaxar a trava de enviar, apagar, publicar, confirmar e Enter.
+- A mensagem «a Ponte está executando outro plano» passou a dizer que não é recusa.
+
+## 0.22.2 — 28/11/2026 — Tutorial da Alexa reescrito
+
+- Passo a passo da Alexa em 13 passos, modelo da skill com frase fixa por comando e quadro «Pronto para a Alexa?».
+
+## 0.22.1 — 28/11/2026 — Repositório público de versões
+
+- Este repositório de APKs foi criado e vem preenchido no app. O fluxo «tag → APK assinado → Release» roda no GitHub.
+
+## 0.22.0 — 28/11/2026 — Claude, REST e atualização pelo app
+
+- O conector também serve o **Claude** (site, apps e Claude Code) e há uma **API REST** simples para scripts.
+- A Ponte **baixa e instala a atualização** (confere tamanho, SHA-256 e assinatura antes de abrir o instalador do Android).
+- Aba Guia com vídeo explicativo, vários tutoriais e o guia de controles para a IA.
+
+## 0.21.0 — 27/11/2026 — Alexa
+
+- Receptor da **Alexa** (skill de comandos simples), aba Tutorial com o prompt inicial e ícone do túnel no domínio fixo.
+
+## 0.20.0 — 27/11/2026 — Apps bloqueados e atualização pelo repositório
+
+- **Apps bloqueados pelo dono**, «Automático total» mais livre, atualização pelo repositório de versões e a aba Alexa.
+
+## 0.19.0 — 27/11/2026 — Gestos confirmados e mais rápido
+
+- Confirmação do gesto pelo Android, `espera_depois_ms` e tempo por passo no resultado. Reúne as versões 0.17.0 a 0.18.1.
+
+## 0.18.x — 26 e 27/11/2026 — Apps sem elementos, arquivos e PDF
+
+- Ver e mexer em **editores de vídeo, jogos e mapas** (gestos por ponto, print com mapa de cores e recorte), planos de até 20 passos.
+- **Arquivos e PDF:** criar PDF, salvar, baixar, listar, compartilhar e copiar texto. Enviar e baixar sempre pedem o seu Aprovar.
+- **Aviso do pedido** com vibração e som que você personaliza.
+- **Janela de aprovação** de 5, 15 ou 30 minutos e «gestos livres» opcionais.
+
+## 0.17.0 — 26/11/2026 — Popup de aprovação e login do conector
+
+- Popup de aprovação por cima de qualquer app e **login do conector por OAuth** (login e senha seus, guardados com PBKDF2).
+
+## 0.16.0 — 26/11/2026 — Print lido por OCR
+
+- O `print` devolve o **texto da imagem** (OCR dentro do celular) com a posição de cada trecho: a IA não recebe a imagem, recebe o texto e as coordenadas.
+
+## 0.15.x — 26/11/2026 — Tutoriais com print e endereço fixo
+
+- Tutoriais com print dentro do app (Cloudflare e ChatGPT), ícone novo, login e senha na primeira entrada e **endereço fixo** opcional com domínio próprio.
+
+## 0.13.0 e 0.14.0 — 25 e 26/11/2026 — Ações básicas do celular
+
+- Deslizar, toque longo, digitar, teclas do sistema, esperar, volume, print e **toque por número** (cada elemento da tela ganha um número). Enviar, apagar, publicar e confirmar sempre pedem o Aprovar, em qualquer nível.
+
+## 0.9.0 a 0.12.x — 25/11/2026 — Conector e túnel dentro do app
+
+- Conector **MCP** (o ChatGPT usa a Ponte como ferramenta), **túnel embutido** (sem computador e sem Termux), leitura do texto da tela e sessão sem prazo, com atalhos no ícone.
+
+## 0.4.0 a 0.8.0 — 24/11/2026 — Chat, voz e níveis de acesso
+
+- Chat com a IA (OpenRouter), voz no chat, **níveis de acesso**, ponte com o app do ChatGPT, ação «falar» e o primeiro servidor do conector.
+
+## 0.1.0 a 0.3.x — 23 e 24/11/2026 — Protótipo
+
+- Simulador, design adaptativo e a primeira versão das regras de segurança (Policy Engine).
