@@ -29,7 +29,7 @@ Um **plano** é uma lista curta de passos de um catálogo fechado («abrir app»
 | `alexa/` | Receptor da skill: confere a **assinatura da Amazon**, o horário e o ID da skill do dono antes de aceitar qualquer pedido; só entram comandos simples. |
 | `ai/` | Chat com a IA: `OpenRouterClient`, `KeyVault` (chave da IA no Keystore), `ChatGptPrompt` (as regras que a IA recebe), `ChatReply` (separa o texto do plano) e `AiProvider` (OpenRouter ou app do ChatGPT). |
 | `voice/` | A **conversa por voz mãos livres**: `VoiceConversation` (a ordem ouvir → pensar → falar → ouvir), `SpokenText` (limpa o texto para falar), `StopPhrases` («tchau»). Lógica pura, sem Android. |
-| `wake/` | A **palavra de ativação**: `WakePhrase` (a frase), `WakeRouter` (qual IA a frase chamou: OpenRouter ou o app do ChatGPT), `ListenService` (a escuta em segundo plano, só dentro do aparelho; abre o ChatGPT pelo serviço de acessibilidade), `VoiceBrain` (a conversa sem tela aberta). |
+| `wake/` | A **palavra de ativação**: `WakePhrase` (a frase), `WakeRouter` (qual IA a frase chamou: OpenRouter ou o app do ChatGPT), `ListenService` (a escuta em segundo plano, só dentro do aparelho; abre o ChatGPT pelo serviço de acessibilidade e dita no campo dele até a palavra de finalização), `EndPhrase` (a palavra de finalização, a mesma para as duas IAs), `VoiceBrain` (a conversa sem tela aberta). |
 | `files/` | PDF, salvar, baixar com política de endereço, compartilhar e área de transferência. |
 | `update/` | Atualização pelo app: lê a Release mais nova, baixa, confere tamanho, SHA-256 e assinatura e abre o instalador. |
 | `security/` | Login e senha da Ponte (PBKDF2, com espera entre tentativas). |

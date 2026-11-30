@@ -4,16 +4,29 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.29.1** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.29.1/PonteDoCelular-v0.29.1-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.29.1)
+> **Versão mais nova: v0.30.0** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.30.0/PonteDoCelular-v0.30.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.30.0)
 >
-> SHA-256 do APK: `713036a7f9b54fd29ccce158945e7ed16161abd8024556854a46c2e36daa883d`
+> SHA-256 do APK: `e6241ad338e5f0335e72593f32061a2d6189bb0aaa45562fc287076097620882`
 
 ## Novidades desta versão
 
-**0.29.1 — Atualização que não trava no limite do GitHub**
+**0.30.0 — Ditado no ChatGPT pela voz, palavra de finalização e escuta mais firme**
 
 **Corrigido**
-- **«Sem conexão com o GitHub» ao procurar atualização:** a API do GitHub aceita só 60 consultas por hora para cada rede sem login, e o celular dividia esse saldo com o computador da mesma rede. Quando o limite acaba, a Ponte agora usa a página de versões (que não tem esse limite) e confere a assinatura do APK antes de instalar; se nem ela responder, o aviso diz que é o limite do GitHub, não falta de internet.
+- **A espera podia parar sem aviso:** visto no S23, com o «Hi Bixby» da Samsung disputando o microfone, uma rodada de escuta ficava sem resposta e a espera parava. Agora cada rodada tem um vigia: sem resposta em 25 s, ela recomeça.
+- **Frase dita e não reconhecida:** alguns reconhecedores entendem um pedaço («ei ponte») e no fim dizem «não entendi». A Ponte agora usa o pedaço já entendido.
+- **«Ei ponte» chegando como uma palavra só:** no S23 o reconhecedor corta o «ei» do começo ou gruda tudo («Eiponte»). Agora vale o chamado sozinho sem a saudação («Ponte», «Chat») e a saudação grudada («Eiponte, abre o Spotify»). Sem a saudação, só o chamado SOZINHO acorda: «Ponte Preta ganhou» não acorda.
+- **Conversa que caía logo depois do chamado:** o reconhecedor novo caía na hora (erro 11) porque o anterior ainda estava fechando, e isso contava como silêncio do dono. Agora a Ponte espera um segundo e tenta a mesma rodada de novo sem contar.
+- **«Reconhecedor ocupado» desligava a escuta:** quando outro app usa o microfone (ou o reconhecedor anterior ainda está fechando), a espera agora só aguarda mais um pouco e tenta de novo, sem desistir.
+
+**Melhorado**
+- **Parar a Ponte para também o microfone:** «Parar tudo agora», o Parar da notificação da Ponte e o Parar da notificação «A Ponte está ouvindo» desligam a escuta, o ditado e a conversa por voz. Ela NÃO volta sozinha ao abrir o app nem depois de reiniciar: volta quando você iniciar a Ponte de novo ou tocar em «Religar a escuta» (Ajustes > Voz).
+- **Só chamou?** A Ponte responde «Pode falar.» em voz antes de abrir o microfone, além da vibração, para você saber que foi ouvido.
+
+**Novo**
+- **Ditado no ChatGPT pela voz:** «ei chat» abre o app do ChatGPT e a Ponte vai DIGITANDO no campo dele o que você falar, até você dizer a **palavra de finalização** (padrão «terminei», muda em Ajustes > Voz). Nada é enviado: você confere e toca em enviar. Se ficar uns 30 s em silêncio, ela também para.
+- **Palavra de finalização também na conversa com o OpenRouter:** a Ponte junta o que você fala, mesmo com pausas, e manda para a IA quando ouve «terminei» no fim (ou depois de uns segundos de silêncio). Dá para desligar em «Na conversa com a IA, esperar a palavra de finalização».
+- **«Mostrar o que a espera ouviu (diagnóstico)»** em Ajustes > Voz: desligado por padrão; ligado, mostra na tela as últimas falas que a escuta entendeu, para você ver como o celular escreve a sua frase e ajustar. Fica só na memória, nunca vai para o log nem para a internet.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 

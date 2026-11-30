@@ -4,6 +4,24 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.30.0 — 30/11/2026 — Ditado no ChatGPT pela voz, palavra de finalização e escuta mais firme
+
+**Corrigido**
+- **A espera podia parar sem aviso:** visto no S23, com o «Hi Bixby» da Samsung disputando o microfone, uma rodada de escuta ficava sem resposta e a espera parava. Agora cada rodada tem um vigia: sem resposta em 25 s, ela recomeça.
+- **Frase dita e não reconhecida:** alguns reconhecedores entendem um pedaço («ei ponte») e no fim dizem «não entendi». A Ponte agora usa o pedaço já entendido.
+- **«Ei ponte» chegando como uma palavra só:** no S23 o reconhecedor corta o «ei» do começo ou gruda tudo («Eiponte»). Agora vale o chamado sozinho sem a saudação («Ponte», «Chat») e a saudação grudada («Eiponte, abre o Spotify»). Sem a saudação, só o chamado SOZINHO acorda: «Ponte Preta ganhou» não acorda.
+- **Conversa que caía logo depois do chamado:** o reconhecedor novo caía na hora (erro 11) porque o anterior ainda estava fechando, e isso contava como silêncio do dono. Agora a Ponte espera um segundo e tenta a mesma rodada de novo sem contar.
+- **«Reconhecedor ocupado» desligava a escuta:** quando outro app usa o microfone (ou o reconhecedor anterior ainda está fechando), a espera agora só aguarda mais um pouco e tenta de novo, sem desistir.
+
+**Melhorado**
+- **Parar a Ponte para também o microfone:** «Parar tudo agora», o Parar da notificação da Ponte e o Parar da notificação «A Ponte está ouvindo» desligam a escuta, o ditado e a conversa por voz. Ela NÃO volta sozinha ao abrir o app nem depois de reiniciar: volta quando você iniciar a Ponte de novo ou tocar em «Religar a escuta» (Ajustes > Voz).
+- **Só chamou?** A Ponte responde «Pode falar.» em voz antes de abrir o microfone, além da vibração, para você saber que foi ouvido.
+
+**Novo**
+- **Ditado no ChatGPT pela voz:** «ei chat» abre o app do ChatGPT e a Ponte vai DIGITANDO no campo dele o que você falar, até você dizer a **palavra de finalização** (padrão «terminei», muda em Ajustes > Voz). Nada é enviado: você confere e toca em enviar. Se ficar uns 30 s em silêncio, ela também para.
+- **Palavra de finalização também na conversa com o OpenRouter:** a Ponte junta o que você fala, mesmo com pausas, e manda para a IA quando ouve «terminei» no fim (ou depois de uns segundos de silêncio). Dá para desligar em «Na conversa com a IA, esperar a palavra de finalização».
+- **«Mostrar o que a espera ouviu (diagnóstico)»** em Ajustes > Voz: desligado por padrão; ligado, mostra na tela as últimas falas que a escuta entendeu, para você ver como o celular escreve a sua frase e ajustar. Fica só na memória, nunca vai para o log nem para a internet.
+
 ## 0.29.1 — 30/11/2026 — Atualização que não trava no limite do GitHub
 
 **Corrigido**
