@@ -4,6 +4,21 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.26.0 — 30/11/2026 — Uma palavra de ativação para cada IA
+
+**Novo**
+- **Duas frases de ativação** (Ajustes > Voz): a primeira chama a IA da sua chave (**OpenRouter**), que responde falando; a segunda (por exemplo «ei chat») **abre o app do ChatGPT** com o seu pedido já no campo. Deixe a segunda vazia para usar só a primeira. As duas frases não podem começar iguais.
+- **«Mandar só o pedido ao ChatGPT»** (ligado por padrão): o ChatGPT que usa o conector da Ponte recebe só o que você falou e age no celular. Desligado, vai junto o texto de regras de planejamento (para quem copia o plano de volta na Ponte).
+- Se a Ponte não puder abrir o app sozinha (o Android só deixa o serviço de acessibilidade abrir telas do segundo plano), ela deixa uma notificação «Abrir o ChatGPT» para você tocar.
+- O reconhecedor de voz às vezes escreve «ei ponte» como «Ei Point»: a Ponte agora aceita esse jeito (e só ele; «ponto» e «monte» continuam não acordando nada).
+- Guia: o tutorial «Chamar a Ponte pela voz» ganhou o passo «Escolha a IA pela voz».
+
+**Diagnóstico**
+- A Ponte passou a registrar no log o **número do erro** do reconhecimento de voz (nunca o que foi dito), para achar por que uma conversa por voz parou depois de duas falas.
+
+**Testado num Galaxy S23:** com a IA do chat em «ChatGPT (app)», a Ponte abriu o app do ChatGPT numa conversa nova com o pedido já no campo, sem enviar nada.
+**Ainda não provado:** dizer a frase do ChatGPT em voz alta no S23 (depende do reconhecimento sem internet em português) e a abertura do app vindo da palavra de ativação com a tela de outro app na frente.
+
 ## 0.25.0 — 30/11/2026 — Palavra de ativação e atalhos de voz sem abrir o app
 
 **Novo**

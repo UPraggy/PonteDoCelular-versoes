@@ -4,27 +4,26 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.25.0** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.25.0/PonteDoCelular-v0.25.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.25.0)
+> **Versão mais nova: v0.26.0** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.26.0/PonteDoCelular-v0.26.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.26.0)
 >
-> SHA-256 do APK: `231334f6a74b0d87dfac7759730f3ff39513615873d9a58990b8ed8134b16c8e`
+> SHA-256 do APK: `93aa9fc94b5534293884f18b11e616446febc0f8c7d6b87284fe819459136884`
 
 ## Novidades desta versão
 
-**0.25.0 — Palavra de ativação e atalhos de voz sem abrir o app**
+**0.26.0 — Uma palavra de ativação para cada IA**
 
 **Novo**
-- **Palavra de ativação** (Ajustes > Voz): você escolhe a frase (padrão «ei ponte») e a Ponte passa a ouvir em segundo plano. Se uma fala **começa** com a frase, a conversa por voz começa; se o pedido vier junto («ei ponte, abre o Spotify»), ele já vai com a frase.
-- **Ouve só dentro do celular.** Na espera, a Ponte usa apenas o reconhecimento de voz do próprio aparelho (Android 13 ou mais, com o pacote de português): nada do que se fala sem querer vai para a internet, e cada fala é conferida e descartada. Sem esse reconhecimento a espera nem começa e a tela explica o que falta.
-- **Por padrão ouve só com a tela acesa** (gasta pouca bateria); há um interruptor para ouvir também com a tela apagada.
-- **Atalhos que não gastam bateria:** botão **«Falar com a Ponte»** nas Configurações rápidas, atalho ao segurar o ícone, e o interruptor **«Ao abrir a Ponte, já conversar por voz»** (para a Bixby ou o botão lateral só precisarem abrir o app).
-- **Guia:** novo tutorial «Chamar a Ponte pela voz (Samsung)», com a Bixby (Hi Bixby) e a frase de ativação própria da Samsung nos modelos que a têm.
-- Depois de reiniciar o celular a palavra de ativação desliga (o Android só deixa o microfone ligar com um toque seu): a Ponte deixa uma notificação «Toque para ligar».
+- **Duas frases de ativação** (Ajustes > Voz): a primeira chama a IA da sua chave (**OpenRouter**), que responde falando; a segunda (por exemplo «ei chat») **abre o app do ChatGPT** com o seu pedido já no campo. Deixe a segunda vazia para usar só a primeira. As duas frases não podem começar iguais.
+- **«Mandar só o pedido ao ChatGPT»** (ligado por padrão): o ChatGPT que usa o conector da Ponte recebe só o que você falou e age no celular. Desligado, vai junto o texto de regras de planejamento (para quem copia o plano de volta na Ponte).
+- Se a Ponte não puder abrir o app sozinha (o Android só deixa o serviço de acessibilidade abrir telas do segundo plano), ela deixa uma notificação «Abrir o ChatGPT» para você tocar.
+- O reconhecedor de voz às vezes escreve «ei ponte» como «Ei Point»: a Ponte agora aceita esse jeito (e só ele; «ponto» e «monte» continuam não acordando nada).
+- Guia: o tutorial «Chamar a Ponte pela voz» ganhou o passo «Escolha a IA pela voz».
 
-**Segurança**
-- Quem está perto do celular também pode dizer a frase. Por isso **todo pedido que chega por voz de ativação pede o seu Aprovar no celular**, em qualquer nível de acesso e mesmo dentro da janela de aprovação.
-- A notificação «A Ponte está ouvindo» fica sempre à vista, com o botão Parar.
+**Diagnóstico**
+- A Ponte passou a registrar no log o **número do erro** do reconhecimento de voz (nunca o que foi dito), para achar por que uma conversa por voz parou depois de duas falas.
 
-**Ainda não provado:** nada disso foi testado num aparelho Samsung de verdade (só nos testes automáticos e no emulador). O ponto mais incerto é o reconhecimento sem internet existir e funcionar em português no seu modelo.
+**Testado num Galaxy S23:** com a IA do chat em «ChatGPT (app)», a Ponte abriu o app do ChatGPT numa conversa nova com o pedido já no campo, sem enviar nada.
+**Ainda não provado:** dizer a frase do ChatGPT em voz alta no S23 (depende do reconhecimento sem internet em português) e a abertura do app vindo da palavra de ativação com a tela de outro app na frente.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 
@@ -58,7 +57,7 @@ Precisa de Android 11 ou mais (API 30). O APK tem cerca de 90 MB (o reconhecimen
 ### Falar com a Ponte
 
 - **Conversar por voz** (botão do fone no chat): a Ponte ouve, entrega à IA, **fala a resposta** (voz Andrew ou a voz do Android) e volta a ouvir. Para por «tchau», pelo botão Parar, por silêncio ou em 30 minutos.
-- **Palavra de ativação** (opcional, desligada por padrão): você escolhe a frase («ei ponte») e a Ponte ouve em segundo plano, **só dentro do celular**. Todo pedido que chega assim pede o seu Aprovar.
+- **Palavra de ativação** (opcional, desligada por padrão): você escolhe a frase («ei ponte») e a Ponte ouve em segundo plano, **só dentro do celular**. Todo pedido que chega assim pede o seu Aprovar. Dá para ter **uma frase para cada IA**: a primeira conversa com a IA da sua chave (OpenRouter), a segunda («ei chat») abre o app do ChatGPT com o seu pedido.
 - **Atalhos sem gastar bateria:** botão «Falar com a Ponte» nas Configurações rápidas, atalho do ícone e a Bixby da Samsung.
 
 ### Segurança e limites
