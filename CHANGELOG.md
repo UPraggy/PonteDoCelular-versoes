@@ -4,6 +4,15 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.29.0 — 30/11/2026 — A IA sabe o modo, a liberdade e o que fazer numa barreira
+
+**Novo**
+- **O `status` do conector diz o modo em palavras** (campo «modo»): o nível de acesso, o prazo (por exemplo «sem prazo»), o que roda sozinho, o que espera o seu Aprovar e o que nunca acontece, a partir do que você escolheu na Ponte (Enter livre, gestos livres, captura de tela, «Sempre perguntar», apps bloqueados). Vale para o ChatGPT, o Claude e qualquer IA pela REST.
+- **Quando um pedido fica esperando você, a resposta diz por quê** (por exemplo «passo 3: tecla Enter, o Enter livre está desligado» ou «abre o WhatsApp, que está em Sempre perguntar»), para a IA não repetir o pedido e procurar outro caminho.
+- **Campo «se_travar»:** a lista das ferramentas de visão (`ver_tela`, `ler_tela`, `print` com cores e recorte) e de toque (por número, texto e coordenada), para a IA tentar outro caminho antes de desistir. As instruções do conector mandam começar pelo `status`.
+
+**Para a IA ver isso:** no ChatGPT, use «Atualizar» nas ferramentas do conector.
+
 ## 0.28.0 — 30/11/2026 — Conversa por voz que não cai, aviso por vibração e voz rápida
 
 **Corrigido**
