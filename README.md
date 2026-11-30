@@ -4,20 +4,16 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.29.0** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.29.0/PonteDoCelular-v0.29.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.29.0)
+> **Versão mais nova: v0.29.1** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.29.1/PonteDoCelular-v0.29.1-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.29.1)
 >
-> SHA-256 do APK: `473fb6ec794b411661a0aa24cc0fd7dea12e96a4a90570d6514f37d7c8dc2104`
+> SHA-256 do APK: `713036a7f9b54fd29ccce158945e7ed16161abd8024556854a46c2e36daa883d`
 
 ## Novidades desta versão
 
-**0.29.0 — A IA sabe o modo, a liberdade e o que fazer numa barreira**
+**0.29.1 — Atualização que não trava no limite do GitHub**
 
-**Novo**
-- **O `status` do conector diz o modo em palavras** (campo «modo»): o nível de acesso, o prazo (por exemplo «sem prazo»), o que roda sozinho, o que espera o seu Aprovar e o que nunca acontece, a partir do que você escolheu na Ponte (Enter livre, gestos livres, captura de tela, «Sempre perguntar», apps bloqueados). Vale para o ChatGPT, o Claude e qualquer IA pela REST.
-- **Quando um pedido fica esperando você, a resposta diz por quê** (por exemplo «passo 3: tecla Enter, o Enter livre está desligado» ou «abre o WhatsApp, que está em Sempre perguntar»), para a IA não repetir o pedido e procurar outro caminho.
-- **Campo «se_travar»:** a lista das ferramentas de visão (`ver_tela`, `ler_tela`, `print` com cores e recorte) e de toque (por número, texto e coordenada), para a IA tentar outro caminho antes de desistir. As instruções do conector mandam começar pelo `status`.
-
-**Para a IA ver isso:** no ChatGPT, use «Atualizar» nas ferramentas do conector.
+**Corrigido**
+- **«Sem conexão com o GitHub» ao procurar atualização:** a API do GitHub aceita só 60 consultas por hora para cada rede sem login, e o celular dividia esse saldo com o computador da mesma rede. Quando o limite acaba, a Ponte agora usa a página de versões (que não tem esse limite) e confere a assinatura do APK antes de instalar; se nem ela responder, o aviso diz que é o limite do GitHub, não falta de internet.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 

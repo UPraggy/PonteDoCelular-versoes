@@ -4,6 +4,11 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.29.1 — 30/11/2026 — Atualização que não trava no limite do GitHub
+
+**Corrigido**
+- **«Sem conexão com o GitHub» ao procurar atualização:** a API do GitHub aceita só 60 consultas por hora para cada rede sem login, e o celular dividia esse saldo com o computador da mesma rede. Quando o limite acaba, a Ponte agora usa a página de versões (que não tem esse limite) e confere a assinatura do APK antes de instalar; se nem ela responder, o aviso diz que é o limite do GitHub, não falta de internet.
+
 ## 0.29.0 — 30/11/2026 — A IA sabe o modo, a liberdade e o que fazer numa barreira
 
 **Novo**
