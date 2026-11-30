@@ -4,6 +4,18 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.28.0 — 30/11/2026 — Conversa por voz que não cai, aviso por vibração e voz rápida
+
+**Corrigido**
+- **A conversa por voz desligava sozinha** («A voz não conseguiu continuar»): no Galaxy S23, cada vez que ninguém falava, o reconhecimento mandava dois avisos seguidos (não ouvi e servidor desconectado) do mesmo pedaço de escuta. A Ponte tratava o segundo como falha e, depois de quatro, desligava. Agora o aviso atrasado é ignorado e o silêncio conta só como silêncio.
+- **A palavra de ativação parava depois de atualizar a Ponte** e não voltava. Agora ela religa sozinha quando você abre a Ponte e, depois de uma atualização ou de reiniciar o celular, aparece a notificação «Toque para ligar».
+
+**Novo**
+- **Vibração de aviso:** dois toques curtos quando a Ponte ouve a palavra de ativação e um toque quando ela começa a ouvir você (o som do «blip» também saiu do volume de mídia, que costuma estar baixo).
+- **Voz rápida na conversa por voz** (Ajustes > Voz, ligada por padrão): a Ponte responde com a voz do Android, que começa na hora. A voz Andrew levava de 8 a 13 segundos para cada resposta.
+
+**Medido no S23 (log, sem o conteúdo das falas):** a voz Andrew entregou o áudio em 8,7 s e 13,1 s; o reconhecimento mandava os avisos 7 e 11 juntos a cada silêncio.
+
 ## 0.27.0 — 30/11/2026 — Automático que fica, Enter livre e «Sempre perguntar»
 
 **Novo**

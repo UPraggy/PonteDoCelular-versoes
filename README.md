@@ -4,23 +4,23 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.27.0** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.27.0/PonteDoCelular-v0.27.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.27.0)
+> **Versão mais nova: v0.28.0** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.28.0/PonteDoCelular-v0.28.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.28.0)
 >
-> SHA-256 do APK: `b47d628404f9637b800bb3425ff99e1af783f5657bc4a554fe4f6b1a3a253879`
+> SHA-256 do APK: `ca1add1e79b0f73cbd4ba62d2c55e7d59df0b47436f500627638727e73ca8b5d`
 
 ## Novidades desta versão
 
-**0.27.0 — Automático que fica, Enter livre e «Sempre perguntar»**
+**0.28.0 — Conversa por voz que não cai, aviso por vibração e voz rápida**
+
+**Corrigido**
+- **A conversa por voz desligava sozinha** («A voz não conseguiu continuar»): no Galaxy S23, cada vez que ninguém falava, o reconhecimento mandava dois avisos seguidos (não ouvi e servidor desconectado) do mesmo pedaço de escuta. A Ponte tratava o segundo como falha e, depois de quatro, desligava. Agora o aviso atrasado é ignorado e o silêncio conta só como silêncio.
+- **A palavra de ativação parava depois de atualizar a Ponte** e não voltava. Agora ela religa sozinha quando você abre a Ponte e, depois de uma atualização ou de reiniciar o celular, aparece a notificação «Toque para ligar».
 
 **Novo**
-- **Automático total sem prazo:** nova opção em Ajustes > Acesso > Tempo do Automático total. Ele não volta mais sozinho para «Perguntar sempre»: fica ligado até você trocar o nível, **mesmo depois de atualizar a Ponte ou reiniciar o celular**. Escolher pede o seu desbloqueio.
-- **Enter livre no automático** (Ajustes > Acesso, desligado por padrão, ligar pede o seu desbloqueio): nos níveis automáticos a tecla Enter roda sozinha (pesquisar, ir, quebrar linha e também enviar num chat). Tocar em Enviar, apagar, publicar e confirmar continua pedindo o seu Aprovar, sempre.
-- **«Sempre perguntar (mesmo no automático)»:** marque apps em que a Ponte pode ir, mas nunca sozinha. Um toque em **«Mensagens e redes sociais»** marca de uma vez WhatsApp, Telegram, Instagram, Facebook, Messenger, X, TikTok, mensagens SMS e outros que estiverem instalados; **«Escolher apps»** abre uma lista com busca para marcar vários de uma vez. Um plano que abre um desses apps, ou que agiria com um deles na frente, pede o seu Aprovar; uma execução automática que der com um deles na frente para. Com o Enter livre ligado, é aqui que ele continua pedindo.
+- **Vibração de aviso:** dois toques curtos quando a Ponte ouve a palavra de ativação e um toque quando ela começa a ouvir você (o som do «blip» também saiu do volume de mídia, que costuma estar baixo).
+- **Voz rápida na conversa por voz** (Ajustes > Voz, ligada por padrão): a Ponte responde com a voz do Android, que começa na hora. A voz Andrew levava de 8 a 13 segundos para cada resposta.
 
-**Segurança**
-- Os bloqueios fixos continuam (bancos, senhas, e-mail, Configurações do Android, apps bloqueados). A lista «Sempre perguntar» é diferente da de bloqueados: nos bloqueados a Ponte nem entra.
-
-**Ainda não provado num aparelho:** o Enter livre e a lista «Sempre perguntar» só passaram nos testes automáticos.
+**Medido no S23 (log, sem o conteúdo das falas):** a voz Andrew entregou o áudio em 8,7 s e 13,1 s; o reconhecimento mandava os avisos 7 e 11 juntos a cada silêncio.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 
