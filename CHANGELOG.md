@@ -4,6 +4,18 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.27.0 — 30/11/2026 — Automático que fica, Enter livre e «Sempre perguntar»
+
+**Novo**
+- **Automático total sem prazo:** nova opção em Ajustes > Acesso > Tempo do Automático total. Ele não volta mais sozinho para «Perguntar sempre»: fica ligado até você trocar o nível, **mesmo depois de atualizar a Ponte ou reiniciar o celular**. Escolher pede o seu desbloqueio.
+- **Enter livre no automático** (Ajustes > Acesso, desligado por padrão, ligar pede o seu desbloqueio): nos níveis automáticos a tecla Enter roda sozinha (pesquisar, ir, quebrar linha e também enviar num chat). Tocar em Enviar, apagar, publicar e confirmar continua pedindo o seu Aprovar, sempre.
+- **«Sempre perguntar (mesmo no automático)»:** marque apps em que a Ponte pode ir, mas nunca sozinha. Um toque em **«Mensagens e redes sociais»** marca de uma vez WhatsApp, Telegram, Instagram, Facebook, Messenger, X, TikTok, mensagens SMS e outros que estiverem instalados; **«Escolher apps»** abre uma lista com busca para marcar vários de uma vez. Um plano que abre um desses apps, ou que agiria com um deles na frente, pede o seu Aprovar; uma execução automática que der com um deles na frente para. Com o Enter livre ligado, é aqui que ele continua pedindo.
+
+**Segurança**
+- Os bloqueios fixos continuam (bancos, senhas, e-mail, Configurações do Android, apps bloqueados). A lista «Sempre perguntar» é diferente da de bloqueados: nos bloqueados a Ponte nem entra.
+
+**Ainda não provado num aparelho:** o Enter livre e a lista «Sempre perguntar» só passaram nos testes automáticos.
+
 ## 0.26.0 — 30/11/2026 — Uma palavra de ativação para cada IA
 
 **Novo**

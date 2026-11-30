@@ -4,26 +4,23 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.26.0** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.26.0/PonteDoCelular-v0.26.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.26.0)
+> **Versão mais nova: v0.27.0** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.27.0/PonteDoCelular-v0.27.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.27.0)
 >
-> SHA-256 do APK: `93aa9fc94b5534293884f18b11e616446febc0f8c7d6b87284fe819459136884`
+> SHA-256 do APK: `b47d628404f9637b800bb3425ff99e1af783f5657bc4a554fe4f6b1a3a253879`
 
 ## Novidades desta versão
 
-**0.26.0 — Uma palavra de ativação para cada IA**
+**0.27.0 — Automático que fica, Enter livre e «Sempre perguntar»**
 
 **Novo**
-- **Duas frases de ativação** (Ajustes > Voz): a primeira chama a IA da sua chave (**OpenRouter**), que responde falando; a segunda (por exemplo «ei chat») **abre o app do ChatGPT** com o seu pedido já no campo. Deixe a segunda vazia para usar só a primeira. As duas frases não podem começar iguais.
-- **«Mandar só o pedido ao ChatGPT»** (ligado por padrão): o ChatGPT que usa o conector da Ponte recebe só o que você falou e age no celular. Desligado, vai junto o texto de regras de planejamento (para quem copia o plano de volta na Ponte).
-- Se a Ponte não puder abrir o app sozinha (o Android só deixa o serviço de acessibilidade abrir telas do segundo plano), ela deixa uma notificação «Abrir o ChatGPT» para você tocar.
-- O reconhecedor de voz às vezes escreve «ei ponte» como «Ei Point»: a Ponte agora aceita esse jeito (e só ele; «ponto» e «monte» continuam não acordando nada).
-- Guia: o tutorial «Chamar a Ponte pela voz» ganhou o passo «Escolha a IA pela voz».
+- **Automático total sem prazo:** nova opção em Ajustes > Acesso > Tempo do Automático total. Ele não volta mais sozinho para «Perguntar sempre»: fica ligado até você trocar o nível, **mesmo depois de atualizar a Ponte ou reiniciar o celular**. Escolher pede o seu desbloqueio.
+- **Enter livre no automático** (Ajustes > Acesso, desligado por padrão, ligar pede o seu desbloqueio): nos níveis automáticos a tecla Enter roda sozinha (pesquisar, ir, quebrar linha e também enviar num chat). Tocar em Enviar, apagar, publicar e confirmar continua pedindo o seu Aprovar, sempre.
+- **«Sempre perguntar (mesmo no automático)»:** marque apps em que a Ponte pode ir, mas nunca sozinha. Um toque em **«Mensagens e redes sociais»** marca de uma vez WhatsApp, Telegram, Instagram, Facebook, Messenger, X, TikTok, mensagens SMS e outros que estiverem instalados; **«Escolher apps»** abre uma lista com busca para marcar vários de uma vez. Um plano que abre um desses apps, ou que agiria com um deles na frente, pede o seu Aprovar; uma execução automática que der com um deles na frente para. Com o Enter livre ligado, é aqui que ele continua pedindo.
 
-**Diagnóstico**
-- A Ponte passou a registrar no log o **número do erro** do reconhecimento de voz (nunca o que foi dito), para achar por que uma conversa por voz parou depois de duas falas.
+**Segurança**
+- Os bloqueios fixos continuam (bancos, senhas, e-mail, Configurações do Android, apps bloqueados). A lista «Sempre perguntar» é diferente da de bloqueados: nos bloqueados a Ponte nem entra.
 
-**Testado num Galaxy S23:** com a IA do chat em «ChatGPT (app)», a Ponte abriu o app do ChatGPT numa conversa nova com o pedido já no campo, sem enviar nada.
-**Ainda não provado:** dizer a frase do ChatGPT em voz alta no S23 (depende do reconhecimento sem internet em português) e a abertura do app vindo da palavra de ativação com a tela de outro app na frente.
+**Ainda não provado num aparelho:** o Enter livre e a lista «Sempre perguntar» só passaram nos testes automáticos.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 
