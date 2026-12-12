@@ -4,29 +4,29 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.30.0** (30/11/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.30.0/PonteDoCelular-v0.30.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.30.0)
+> **Versão mais nova: v0.31.0** (12/12/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.31.0/PonteDoCelular-v0.31.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.31.0)
 >
-> SHA-256 do APK: `e6241ad338e5f0335e72593f32061a2d6189bb0aaa45562fc287076097620882`
+> SHA-256 do APK: `80c71ec84d71d306bd3d0f5aed864914bdaa37f3d6c5ea86b50940859ab3d9f7`
 
 ## Novidades desta versão
 
-**0.30.0 — Ditado no ChatGPT pela voz, palavra de finalização e escuta mais firme**
-
-**Corrigido**
-- **A espera podia parar sem aviso:** visto no S23, com o «Hi Bixby» da Samsung disputando o microfone, uma rodada de escuta ficava sem resposta e a espera parava. Agora cada rodada tem um vigia: sem resposta em 25 s, ela recomeça.
-- **Frase dita e não reconhecida:** alguns reconhecedores entendem um pedaço («ei ponte») e no fim dizem «não entendi». A Ponte agora usa o pedaço já entendido.
-- **«Ei ponte» chegando como uma palavra só:** no S23 o reconhecedor corta o «ei» do começo ou gruda tudo («Eiponte»). Agora vale o chamado sozinho sem a saudação («Ponte», «Chat») e a saudação grudada («Eiponte, abre o Spotify»). Sem a saudação, só o chamado SOZINHO acorda: «Ponte Preta ganhou» não acorda.
-- **Conversa que caía logo depois do chamado:** o reconhecedor novo caía na hora (erro 11) porque o anterior ainda estava fechando, e isso contava como silêncio do dono. Agora a Ponte espera um segundo e tenta a mesma rodada de novo sem contar.
-- **«Reconhecedor ocupado» desligava a escuta:** quando outro app usa o microfone (ou o reconhecedor anterior ainda está fechando), a espera agora só aguarda mais um pouco e tenta de novo, sem desistir.
-
-**Melhorado**
-- **Parar a Ponte para também o microfone:** «Parar tudo agora», o Parar da notificação da Ponte e o Parar da notificação «A Ponte está ouvindo» desligam a escuta, o ditado e a conversa por voz. Ela NÃO volta sozinha ao abrir o app nem depois de reiniciar: volta quando você iniciar a Ponte de novo ou tocar em «Religar a escuta» (Ajustes > Voz).
-- **Só chamou?** A Ponte responde «Pode falar.» em voz antes de abrir o microfone, além da vibração, para você saber que foi ouvido.
+**0.31.0 — Modo Independente, gerenciador de apps e digitação que fica no Google Keep**
 
 **Novo**
-- **Ditado no ChatGPT pela voz:** «ei chat» abre o app do ChatGPT e a Ponte vai DIGITANDO no campo dele o que você falar, até você dizer a **palavra de finalização** (padrão «terminei», muda em Ajustes > Voz). Nada é enviado: você confere e toca em enviar. Se ficar uns 30 s em silêncio, ela também para.
-- **Palavra de finalização também na conversa com o OpenRouter:** a Ponte junta o que você fala, mesmo com pausas, e manda para a IA quando ouve «terminei» no fim (ou depois de uns segundos de silêncio). Dá para desligar em «Na conversa com a IA, esperar a palavra de finalização».
-- **«Mostrar o que a espera ouviu (diagnóstico)»** em Ajustes > Voz: desligado por padrão; ligado, mostra na tela as últimas falas que a escuta entendeu, para você ver como o celular escreve a sua frase e ajustar. Fica só na memória, nunca vai para o log nem para a internet.
+- **Modo Independente**, um nível acima do Automático total: o agente faz sozinho as operações comuns, sem pedir a cada uma: navegar e mexer nos apps, copiar e colar, criar e salvar notas, documentos e compromissos, os arquivos da Ponte, gestos e sequências de ações, tocar em «Confirmar», «OK» e «Salvar» de operações no próprio celular e baixar arquivos dos sites que você autorizar. Ligar pede o seu desbloqueio uma vez; ele fica ligado até você trocar o nível ou encerrar a sessão (não vence por tempo).
+- **Continuam com você no Modo Independente:** enviar, apagar e publicar; a tecla Enter em apps de mensagens (a menos que você ligue o «Enter livre»); baixar de sites fora da sua lista; e tudo nos apps em «Sempre perguntar». Nunca: bancos, carteiras, senhas, e-mail, Configurações, os apps que você bloqueou e a própria Ponte. O agente não troca o nível, não desbloqueia apps e não desliga travas.
+- **Fontes autorizadas de download** (Ajustes > Acesso): a lista de sites de onde o Modo Independente baixa sem perguntar. Começa vazia; acrescentar um site pede o seu desbloqueio.
+- **Cartão «Nível de acesso» na tela Início:** o modo em vigor sempre à vista, o seletor dos cinco níveis, o estado da sessão, quantos apps estão bloqueados, o atalho «Gerenciar apps» e o botão **«Parar o agente agora»** (para o que roda, cancela os pedidos e pausa a Ponte até você tocar em «Retomar o agente»).
+- **Gerenciador de apps:** todos os apps do celular com o ícone e o nome originais, o pacote, o estado e um interruptor para permitir ou bloquear; pesquisa, ordem alfabética, filtros Todos / Permitidos / Bloqueados e toque longo (ou «Selecionar») para bloquear ou permitir vários de uma vez. Os do Modo Banco e a tela inicial aparecem travados. Permitir de novo pede o seu desbloqueio (uma vez por lote).
+
+**Corrigido**
+- **Texto que sumia no Google Keep:** a Ponte dizia «digitei», mas ao fechar a nota o texto desaparecia, porque o Keep só grava o que chega pelo teclado. Agora, no Android 13 ou mais novo, a Ponte digita pelo teclado da acessibilidade (o app recebe como digitação), e só diz que deu certo depois de conferir o texto no campo. Se um jeito não pegar, ela tenta a troca direta do texto e, por último, colar.
+- **Título apagado no Keep:** antes de digitar, a Ponte esvaziava o campo por um instante para saber se o texto era só a dica; no Keep isso apagava o título de verdade. Pelo teclado da acessibilidade ela lê o texto real e escreve no fim, sem apagar nada.
+- **Enter que não criava o próximo item:** no Keep o Enter só quebrava a linha dentro do item (ou do título). Agora ele age como o do teclado: usa a ação do campo («Próximo», «Concluído»…) e, quando o campo não tem ação, aperta a tecla Enter de verdade, que cria o próximo item da lista.
+- **«Dentro da própria Ponte» com outro app na frente:** em alguns celulares (MIUI) o aviso de troca de app não chegava depois de iniciar a sessão, e todo pedido era recusado como se a Ponte estivesse na frente. Agora vale a janela ativa de verdade nesse caso.
+- **O app e o conector decidem igual:** a decisão «roda sozinho ou espera o Aprovar» agora é uma só para o chat, a voz e o servidor MCP (antes, no chat os «gestos livres» não contavam).
+
+**Para a IA ver isso:** no ChatGPT, use «Atualizar» nas ferramentas do conector. O `status` traz `modo.independente` e `fontes_de_download_autorizadas`.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 
@@ -66,7 +66,7 @@ Precisa de Android 11 ou mais (API 30). O APK tem cerca de 90 MB (o reconhecimen
 ### Segurança e limites
 
 - **A IA só planeja.** Cada passo passa por um **Policy Engine** local (catálogo fechado de ações) antes de qualquer coisa.
-- **Níveis de acesso:** *Perguntar sempre* (padrão), *Automático nos apps liberados* e *Automático total* (que vence sozinho e volta a perguntar). Existe ainda a **janela de aprovação** (5, 15 ou 30 minutos) para os apps que você escolher.
+- **Níveis de acesso:** *Perguntar sempre* (padrão), *Automático nos apps liberados*, *Automático total* (que vence sozinho e volta a perguntar) e *Modo Independente* (o agente faz sozinho as operações comuns até você trocar o nível ou encerrar a sessão; enviar, apagar e publicar continuam com você). O seletor fica na tela Início, junto do «Gerenciar apps» e do «Parar o agente agora». Existe ainda a **janela de aprovação** (5, 15 ou 30 minutos) para os apps que você escolher.
 - **Enviar, apagar, publicar, confirmar e a tecla Enter pedem o seu Aprovar SEMPRE**, em qualquer nível. O mesmo vale para baixar arquivo e copiar texto.
 - **Bloqueios:** bancos, carteiras, e-mail, autenticadores, gerenciadores de senha e as configurações do Android nunca são tocados. Você ainda pode **bloquear qualquer app**. O painel de notificações e a tela de bloqueio nunca são lidos.
 - **Captura de tela é uma permissão sua**, desligada por padrão.

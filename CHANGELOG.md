@@ -4,6 +4,24 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.31.0 — 12/12/2026 — Modo Independente, gerenciador de apps e digitação que fica no Google Keep
+
+**Novo**
+- **Modo Independente**, um nível acima do Automático total: o agente faz sozinho as operações comuns, sem pedir a cada uma: navegar e mexer nos apps, copiar e colar, criar e salvar notas, documentos e compromissos, os arquivos da Ponte, gestos e sequências de ações, tocar em «Confirmar», «OK» e «Salvar» de operações no próprio celular e baixar arquivos dos sites que você autorizar. Ligar pede o seu desbloqueio uma vez; ele fica ligado até você trocar o nível ou encerrar a sessão (não vence por tempo).
+- **Continuam com você no Modo Independente:** enviar, apagar e publicar; a tecla Enter em apps de mensagens (a menos que você ligue o «Enter livre»); baixar de sites fora da sua lista; e tudo nos apps em «Sempre perguntar». Nunca: bancos, carteiras, senhas, e-mail, Configurações, os apps que você bloqueou e a própria Ponte. O agente não troca o nível, não desbloqueia apps e não desliga travas.
+- **Fontes autorizadas de download** (Ajustes > Acesso): a lista de sites de onde o Modo Independente baixa sem perguntar. Começa vazia; acrescentar um site pede o seu desbloqueio.
+- **Cartão «Nível de acesso» na tela Início:** o modo em vigor sempre à vista, o seletor dos cinco níveis, o estado da sessão, quantos apps estão bloqueados, o atalho «Gerenciar apps» e o botão **«Parar o agente agora»** (para o que roda, cancela os pedidos e pausa a Ponte até você tocar em «Retomar o agente»).
+- **Gerenciador de apps:** todos os apps do celular com o ícone e o nome originais, o pacote, o estado e um interruptor para permitir ou bloquear; pesquisa, ordem alfabética, filtros Todos / Permitidos / Bloqueados e toque longo (ou «Selecionar») para bloquear ou permitir vários de uma vez. Os do Modo Banco e a tela inicial aparecem travados. Permitir de novo pede o seu desbloqueio (uma vez por lote).
+
+**Corrigido**
+- **Texto que sumia no Google Keep:** a Ponte dizia «digitei», mas ao fechar a nota o texto desaparecia, porque o Keep só grava o que chega pelo teclado. Agora, no Android 13 ou mais novo, a Ponte digita pelo teclado da acessibilidade (o app recebe como digitação), e só diz que deu certo depois de conferir o texto no campo. Se um jeito não pegar, ela tenta a troca direta do texto e, por último, colar.
+- **Título apagado no Keep:** antes de digitar, a Ponte esvaziava o campo por um instante para saber se o texto era só a dica; no Keep isso apagava o título de verdade. Pelo teclado da acessibilidade ela lê o texto real e escreve no fim, sem apagar nada.
+- **Enter que não criava o próximo item:** no Keep o Enter só quebrava a linha dentro do item (ou do título). Agora ele age como o do teclado: usa a ação do campo («Próximo», «Concluído»…) e, quando o campo não tem ação, aperta a tecla Enter de verdade, que cria o próximo item da lista.
+- **«Dentro da própria Ponte» com outro app na frente:** em alguns celulares (MIUI) o aviso de troca de app não chegava depois de iniciar a sessão, e todo pedido era recusado como se a Ponte estivesse na frente. Agora vale a janela ativa de verdade nesse caso.
+- **O app e o conector decidem igual:** a decisão «roda sozinho ou espera o Aprovar» agora é uma só para o chat, a voz e o servidor MCP (antes, no chat os «gestos livres» não contavam).
+
+**Para a IA ver isso:** no ChatGPT, use «Atualizar» nas ferramentas do conector. O `status` traz `modo.independente` e `fontes_de_download_autorizadas`.
+
 ## 0.30.0 — 30/11/2026 — Ditado no ChatGPT pela voz, palavra de finalização e escuta mais firme
 
 **Corrigido**
