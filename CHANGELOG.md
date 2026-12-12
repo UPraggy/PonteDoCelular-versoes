@@ -4,6 +4,16 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.32.0 — 12/12/2026 — Bloquear e permitir todos de uma vez, e o gerenciador de apps em ordem
+
+**Novo**
+- **«Bloquear todos» e «Permitir todos»** no «Gerenciar apps». Valem para os apps que a lista mostra: sem pesquisa e no filtro «Todos», são todos; com pesquisa ou filtro, são «os da lista». Bloquear pede um toque de confirmação; permitir pede o seu desbloqueio uma vez para o lote. A tela inicial e o Modo Banco não mudam.
+- **«Marcar todos» / «Desmarcar todos»** ao selecionar vários apps.
+
+**Corrigido**
+- **Lista de apps espremida (visto no Galaxy S23):** o botão «Selecionar» dividia a linha com os filtros, ficava estreito demais, quebrava uma letra por linha e empurrava a lista para baixo (só uns 3 apps cabiam na tela). Agora os filtros têm a linha deles, «Selecionar» fica no topo e os botões descem de linha quando não cabem.
+- **Contagem de bloqueados:** o topo do gerenciador separa os que você bloqueou dos do Modo Banco (antes somava os dois, e a tela Início mostrava outro número).
+
 ## 0.31.0 — 12/12/2026 — Modo Independente, gerenciador de apps e digitação que fica no Google Keep
 
 **Novo**
