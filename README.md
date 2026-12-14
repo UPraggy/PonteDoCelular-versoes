@@ -4,21 +4,26 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.32.0** (12/12/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.32.0/PonteDoCelular-v0.32.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.32.0)
+> **Versão mais nova: v0.33.0** (14/12/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.33.0/PonteDoCelular-v0.33.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.33.0)
 >
-> SHA-256 do APK: `096551ff854686211c9c5744bd49cf47f3be1a2098009e8e2173ca7132d06a12`
+> SHA-256 do APK: `c7a7adb32517e247d6b9e65ef8b4628799f3c750481c6924a6d9adf53c7dbb50`
 
 ## Novidades desta versão
 
-**0.32.0 — Bloquear e permitir todos de uma vez, e o gerenciador de apps em ordem**
+**0.33.0 — Modelo da IA que saiu do ar e aviso claro do «Ei Ponte»**
 
 **Novo**
-- **«Bloquear todos» e «Permitir todos»** no «Gerenciar apps». Valem para os apps que a lista mostra: sem pesquisa e no filtro «Todos», são todos; com pesquisa ou filtro, são «os da lista». Bloquear pede um toque de confirmação; permitir pede o seu desbloqueio uma vez para o lote. A tela inicial e o Modo Banco não mudam.
-- **«Marcar todos» / «Desmarcar todos»** ao selecionar vários apps.
+- **Modelo da IA que não responde mais (erro 404):** o OpenRouter tira modelos da lista com frequência, principalmente os gratuitos. Agora a Ponte confere a lista na hora e diz o que houve: o modelo saiu, está sem servidor ou foi bloqueado pela configuração de privacidade da sua conta.
+  - **No chat**, aparece um aviso com um modelo parecido («Usar …») e o botão «Escolher outro modelo». Ao trocar, a Ponte repete a sua última mensagem.
+  - **Na voz** («Ei Ponte» ou a conversa mãos livres), ninguém está olhando a tela, então a Ponte troca sozinha pelo modelo parecido, avisa em voz alta («troquei para …») e responde. Quando não dá para trocar sozinha, ela fala isso e deixa uma notificação que abre direto a escolha de modelo.
+  - **Seu dinheiro:** um modelo gratuito só é trocado por outro gratuito. Um pago só por outro pago de preço conhecido, até US$ 10 por 1 milhão de tokens de saída, de preferência do mesmo fornecedor. O roteador automático (preço variável) nunca é escolhido sozinho.
+- **As mensagens de erro da IA trazem a frase do próprio OpenRouter** (por exemplo, qual modelo não tem servidor), sem a sua chave.
 
 **Corrigido**
-- **Lista de apps espremida (visto no Galaxy S23):** o botão «Selecionar» dividia a linha com os filtros, ficava estreito demais, quebrava uma letra por linha e empurrava a lista para baixo (só uns 3 apps cabiam na tela). Agora os filtros têm a linha deles, «Selecionar» fica no topo e os botões descem de linha quando não cabem.
-- **Contagem de bloqueados:** o topo do gerenciador separa os que você bloqueou dos do Modo Banco (antes somava os dois, e a tela Início mostrava outro número).
+- **Aviso fraco do «Ei Ponte»:** eram dois toques de vibração curtos e um bipe no volume de notificação. No modo vibrar ou silencioso o bipe não saía, e em alguns celulares (como o S23) a vibração comum era descartada. Agora são dois toques mais longos, que o Android não corta, e um bipe que sai no volume de mídia quando o celular está no vibrar ou no silencioso.
+- **A voz dizia só «não consegui falar com a IA»:** agora ela diz o motivo em uma frase (sem internet, limite de uso, chave recusada…).
+
+**Testado:** testes automáticos da troca de modelo, da regra de dinheiro e do volume do bipe. **Ainda não testado no celular:** nenhum celular estava no cabo nesta versão; o teste no S23 fica com você.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 

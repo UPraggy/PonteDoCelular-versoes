@@ -4,6 +4,21 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.33.0 — 14/12/2026 — Modelo da IA que saiu do ar e aviso claro do «Ei Ponte»
+
+**Novo**
+- **Modelo da IA que não responde mais (erro 404):** o OpenRouter tira modelos da lista com frequência, principalmente os gratuitos. Agora a Ponte confere a lista na hora e diz o que houve: o modelo saiu, está sem servidor ou foi bloqueado pela configuração de privacidade da sua conta.
+  - **No chat**, aparece um aviso com um modelo parecido («Usar …») e o botão «Escolher outro modelo». Ao trocar, a Ponte repete a sua última mensagem.
+  - **Na voz** («Ei Ponte» ou a conversa mãos livres), ninguém está olhando a tela, então a Ponte troca sozinha pelo modelo parecido, avisa em voz alta («troquei para …») e responde. Quando não dá para trocar sozinha, ela fala isso e deixa uma notificação que abre direto a escolha de modelo.
+  - **Seu dinheiro:** um modelo gratuito só é trocado por outro gratuito. Um pago só por outro pago de preço conhecido, até US$ 10 por 1 milhão de tokens de saída, de preferência do mesmo fornecedor. O roteador automático (preço variável) nunca é escolhido sozinho.
+- **As mensagens de erro da IA trazem a frase do próprio OpenRouter** (por exemplo, qual modelo não tem servidor), sem a sua chave.
+
+**Corrigido**
+- **Aviso fraco do «Ei Ponte»:** eram dois toques de vibração curtos e um bipe no volume de notificação. No modo vibrar ou silencioso o bipe não saía, e em alguns celulares (como o S23) a vibração comum era descartada. Agora são dois toques mais longos, que o Android não corta, e um bipe que sai no volume de mídia quando o celular está no vibrar ou no silencioso.
+- **A voz dizia só «não consegui falar com a IA»:** agora ela diz o motivo em uma frase (sem internet, limite de uso, chave recusada…).
+
+**Testado:** testes automáticos da troca de modelo, da regra de dinheiro e do volume do bipe. **Ainda não testado no celular:** nenhum celular estava no cabo nesta versão; o teste no S23 fica com você.
+
 ## 0.32.0 — 12/12/2026 — Bloquear e permitir todos de uma vez, e o gerenciador de apps em ordem
 
 **Novo**
