@@ -4,22 +4,22 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.34.0** (15/12/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.34.0/PonteDoCelular-v0.34.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.34.0)
+> **Versão mais nova: v0.35.0** (15/12/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.35.0/PonteDoCelular-v0.35.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.35.0)
 >
-> SHA-256 do APK: `6bad062ec26d7d0a00167c53f6b6031e0704b8b75a4d92d64c8bc2c61a597a5f`
+> SHA-256 do APK: `906b7bd56f8e099ee59fbc90d0f5341eb4086f671f8e358b5a8c3c55f41468fb`
 
 ## Novidades desta versão
 
-**0.34.0 — Chamado mais certeiro, ensinar a palavra de ativação e túnel que dorme para poupar bateria**
+**0.35.0 — Tocou na tela, o agente para**
 
 **Novo**
-- **Ensinar o chamado:** quando o reconhecedor do celular escreve o seu chamado errado (visto no S23: «Oi Ponte» virou «applet»), abra Ajustes > Voz, ligue «Mostrar o que a espera ouviu», diga o chamado e toque em «Era o meu chamado» na linha certa. A Ponte aprende que este celular escreve assim. Vale só no começo da fala e palavra por palavra, então «o applet travou» não acorda. «Esquecer o que ensinei» apaga a lista.
-- **Economia de bateria do conector** (ligada por padrão, logo abaixo de «Ligar o túnel do celular»): o túnel é o que mais gasta, porque segura o celular acordado. Agora ele dorme depois de 15 minutos sem nenhum pedido pelo conector e acorda quando você diz a palavra de ativação, abre a Ponte ou toca na notificação «Conector dormindo». Só a escuta da palavra de ativação fica ligada. Enquanto dorme, o ChatGPT não alcança o celular. Só vale no domínio fixo: no túnel rápido o endereço mudaria a cada religada. Nunca dorme com um plano rodando.
+- **Um toque seu na tela para o agente:** enquanto ele está mexendo no celular (um plano rodando, em qualquer nível, inclusive o Modo Independente), basta encostar o dedo em qualquer lugar da tela. A Ponte para o plano, cancela os pedidos do conector que esperavam e pausa até você tocar em «Retomar», igual ao botão «Parar o agente agora». Um toque curto de vibração e um aviso confirmam.
+  - Os gestos do próprio agente não contam: a Ponte sabe quando ele está tocando e ignora esses toques (e o instante logo depois deles).
+  - O seu toque em «Aprovar» no aviso de aprovação não para nada.
+  - Fora de um plano rodando, você usa o celular normalmente: o toque só vale enquanto o agente age.
+  - Como funciona: uma janela invisível de 1 pixel da própria Ponte, que só existe durante o plano, recebe do Android o aviso de que a tela foi tocada (sem saber onde nem em qual app) e não bloqueia o seu toque.
 
-**Melhorado**
-- **Reconhecimento da palavra de ativação mais preciso:** a Ponte pede ao reconhecedor do Android até 5 palpites da mesma fala e acorda se qualquer um deles for o chamado (antes valia só o primeiro, e um «applet» no primeiro lugar escondia um «oi ponte» no segundo). No Android 13 ou mais novo ela também passa ao reconhecedor as frases que espera ouvir («ei ponte», «oi ponte», «ponte»…), o que puxa o resultado para elas.
-
-**Testado:** testes automáticos do chamado ensinado, dos palpites, das frases passadas ao reconhecedor e de quando o túnel dorme. **Ainda não testado no celular:** nenhum celular estava no cabo; o teste no S23 fica com você.
+**Testado:** testes automáticos da regra que separa o toque do dono dos gestos do agente. **Ainda não testado no celular:** nenhum celular estava no cabo; teste no S23 pedindo ao agente uma tarefa longa e tocando na tela no meio.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 

@@ -4,6 +4,17 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.35.0 — 15/12/2026 — Tocou na tela, o agente para
+
+**Novo**
+- **Um toque seu na tela para o agente:** enquanto ele está mexendo no celular (um plano rodando, em qualquer nível, inclusive o Modo Independente), basta encostar o dedo em qualquer lugar da tela. A Ponte para o plano, cancela os pedidos do conector que esperavam e pausa até você tocar em «Retomar», igual ao botão «Parar o agente agora». Um toque curto de vibração e um aviso confirmam.
+  - Os gestos do próprio agente não contam: a Ponte sabe quando ele está tocando e ignora esses toques (e o instante logo depois deles).
+  - O seu toque em «Aprovar» no aviso de aprovação não para nada.
+  - Fora de um plano rodando, você usa o celular normalmente: o toque só vale enquanto o agente age.
+  - Como funciona: uma janela invisível de 1 pixel da própria Ponte, que só existe durante o plano, recebe do Android o aviso de que a tela foi tocada (sem saber onde nem em qual app) e não bloqueia o seu toque.
+
+**Testado:** testes automáticos da regra que separa o toque do dono dos gestos do agente. **Ainda não testado no celular:** nenhum celular estava no cabo; teste no S23 pedindo ao agente uma tarefa longa e tocando na tela no meio.
+
 ## 0.34.0 — 14/12/2026 — Chamado mais certeiro, ensinar a palavra de ativação e túnel que dorme para poupar bateria
 
 **Novo**
