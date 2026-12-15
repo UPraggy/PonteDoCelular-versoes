@@ -4,6 +4,17 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.34.0 — 14/12/2026 — Chamado mais certeiro, ensinar a palavra de ativação e túnel que dorme para poupar bateria
+
+**Novo**
+- **Ensinar o chamado:** quando o reconhecedor do celular escreve o seu chamado errado (visto no S23: «Oi Ponte» virou «applet»), abra Ajustes > Voz, ligue «Mostrar o que a espera ouviu», diga o chamado e toque em «Era o meu chamado» na linha certa. A Ponte aprende que este celular escreve assim. Vale só no começo da fala e palavra por palavra, então «o applet travou» não acorda. «Esquecer o que ensinei» apaga a lista.
+- **Economia de bateria do conector** (ligada por padrão, logo abaixo de «Ligar o túnel do celular»): o túnel é o que mais gasta, porque segura o celular acordado. Agora ele dorme depois de 15 minutos sem nenhum pedido pelo conector e acorda quando você diz a palavra de ativação, abre a Ponte ou toca na notificação «Conector dormindo». Só a escuta da palavra de ativação fica ligada. Enquanto dorme, o ChatGPT não alcança o celular. Só vale no domínio fixo: no túnel rápido o endereço mudaria a cada religada. Nunca dorme com um plano rodando.
+
+**Melhorado**
+- **Reconhecimento da palavra de ativação mais preciso:** a Ponte pede ao reconhecedor do Android até 5 palpites da mesma fala e acorda se qualquer um deles for o chamado (antes valia só o primeiro, e um «applet» no primeiro lugar escondia um «oi ponte» no segundo). No Android 13 ou mais novo ela também passa ao reconhecedor as frases que espera ouvir («ei ponte», «oi ponte», «ponte»…), o que puxa o resultado para elas.
+
+**Testado:** testes automáticos do chamado ensinado, dos palpites, das frases passadas ao reconhecedor e de quando o túnel dorme. **Ainda não testado no celular:** nenhum celular estava no cabo; o teste no S23 fica com você.
+
 ## 0.33.0 — 14/12/2026 — Modelo da IA que saiu do ar e aviso claro do «Ei Ponte»
 
 **Novo**

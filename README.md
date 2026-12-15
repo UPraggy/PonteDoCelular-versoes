@@ -4,26 +4,22 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.33.0** (14/12/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.33.0/PonteDoCelular-v0.33.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.33.0)
+> **Versão mais nova: v0.34.0** (15/12/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.34.0/PonteDoCelular-v0.34.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.34.0)
 >
-> SHA-256 do APK: `c7a7adb32517e247d6b9e65ef8b4628799f3c750481c6924a6d9adf53c7dbb50`
+> SHA-256 do APK: `6bad062ec26d7d0a00167c53f6b6031e0704b8b75a4d92d64c8bc2c61a597a5f`
 
 ## Novidades desta versão
 
-**0.33.0 — Modelo da IA que saiu do ar e aviso claro do «Ei Ponte»**
+**0.34.0 — Chamado mais certeiro, ensinar a palavra de ativação e túnel que dorme para poupar bateria**
 
 **Novo**
-- **Modelo da IA que não responde mais (erro 404):** o OpenRouter tira modelos da lista com frequência, principalmente os gratuitos. Agora a Ponte confere a lista na hora e diz o que houve: o modelo saiu, está sem servidor ou foi bloqueado pela configuração de privacidade da sua conta.
-  - **No chat**, aparece um aviso com um modelo parecido («Usar …») e o botão «Escolher outro modelo». Ao trocar, a Ponte repete a sua última mensagem.
-  - **Na voz** («Ei Ponte» ou a conversa mãos livres), ninguém está olhando a tela, então a Ponte troca sozinha pelo modelo parecido, avisa em voz alta («troquei para …») e responde. Quando não dá para trocar sozinha, ela fala isso e deixa uma notificação que abre direto a escolha de modelo.
-  - **Seu dinheiro:** um modelo gratuito só é trocado por outro gratuito. Um pago só por outro pago de preço conhecido, até US$ 10 por 1 milhão de tokens de saída, de preferência do mesmo fornecedor. O roteador automático (preço variável) nunca é escolhido sozinho.
-- **As mensagens de erro da IA trazem a frase do próprio OpenRouter** (por exemplo, qual modelo não tem servidor), sem a sua chave.
+- **Ensinar o chamado:** quando o reconhecedor do celular escreve o seu chamado errado (visto no S23: «Oi Ponte» virou «applet»), abra Ajustes > Voz, ligue «Mostrar o que a espera ouviu», diga o chamado e toque em «Era o meu chamado» na linha certa. A Ponte aprende que este celular escreve assim. Vale só no começo da fala e palavra por palavra, então «o applet travou» não acorda. «Esquecer o que ensinei» apaga a lista.
+- **Economia de bateria do conector** (ligada por padrão, logo abaixo de «Ligar o túnel do celular»): o túnel é o que mais gasta, porque segura o celular acordado. Agora ele dorme depois de 15 minutos sem nenhum pedido pelo conector e acorda quando você diz a palavra de ativação, abre a Ponte ou toca na notificação «Conector dormindo». Só a escuta da palavra de ativação fica ligada. Enquanto dorme, o ChatGPT não alcança o celular. Só vale no domínio fixo: no túnel rápido o endereço mudaria a cada religada. Nunca dorme com um plano rodando.
 
-**Corrigido**
-- **Aviso fraco do «Ei Ponte»:** eram dois toques de vibração curtos e um bipe no volume de notificação. No modo vibrar ou silencioso o bipe não saía, e em alguns celulares (como o S23) a vibração comum era descartada. Agora são dois toques mais longos, que o Android não corta, e um bipe que sai no volume de mídia quando o celular está no vibrar ou no silencioso.
-- **A voz dizia só «não consegui falar com a IA»:** agora ela diz o motivo em uma frase (sem internet, limite de uso, chave recusada…).
+**Melhorado**
+- **Reconhecimento da palavra de ativação mais preciso:** a Ponte pede ao reconhecedor do Android até 5 palpites da mesma fala e acorda se qualquer um deles for o chamado (antes valia só o primeiro, e um «applet» no primeiro lugar escondia um «oi ponte» no segundo). No Android 13 ou mais novo ela também passa ao reconhecedor as frases que espera ouvir («ei ponte», «oi ponte», «ponte»…), o que puxa o resultado para elas.
 
-**Testado:** testes automáticos da troca de modelo, da regra de dinheiro e do volume do bipe. **Ainda não testado no celular:** nenhum celular estava no cabo nesta versão; o teste no S23 fica com você.
+**Testado:** testes automáticos do chamado ensinado, dos palpites, das frases passadas ao reconhecedor e de quando o túnel dorme. **Ainda não testado no celular:** nenhum celular estava no cabo; o teste no S23 fica com você.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 
