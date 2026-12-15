@@ -4,22 +4,20 @@ Um app Android que deixa uma IA (o ChatGPT, o Claude, a Alexa ou a própria IA d
 
 > O código-fonte fica num repositório privado. Este repositório publica os **APKs** (em [Releases](https://github.com/UPraggy/PonteDoCelular-versoes/releases)) e a **documentação**.
 
-> **Versão mais nova: v0.35.0** (15/12/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.35.0/PonteDoCelular-v0.35.0-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.35.0)
+> **Versão mais nova: v0.35.1** (15/12/2026) · [Baixar o APK](https://github.com/UPraggy/PonteDoCelular-versoes/releases/download/v0.35.1/PonteDoCelular-v0.35.1-debug.apk) · [Notas desta versão](https://github.com/UPraggy/PonteDoCelular-versoes/releases/tag/v0.35.1)
 >
-> SHA-256 do APK: `906b7bd56f8e099ee59fbc90d0f5341eb4086f671f8e358b5a8c3c55f41468fb`
+> SHA-256 do APK: `6f54650bea487d048759fb89f53a2ae5c1d9aacbc31960c5d1056ddd1878bd95`
 
 ## Novidades desta versão
 
-**0.35.0 — Tocou na tela, o agente para**
+**0.35.1 — O conector explica o toque do dono e o conector dormindo**
 
-**Novo**
-- **Um toque seu na tela para o agente:** enquanto ele está mexendo no celular (um plano rodando, em qualquer nível, inclusive o Modo Independente), basta encostar o dedo em qualquer lugar da tela. A Ponte para o plano, cancela os pedidos do conector que esperavam e pausa até você tocar em «Retomar», igual ao botão «Parar o agente agora». Um toque curto de vibração e um aviso confirmam.
-  - Os gestos do próprio agente não contam: a Ponte sabe quando ele está tocando e ignora esses toques (e o instante logo depois deles).
-  - O seu toque em «Aprovar» no aviso de aprovação não para nada.
-  - Fora de um plano rodando, você usa o celular normalmente: o toque só vale enquanto o agente age.
-  - Como funciona: uma janela invisível de 1 pixel da própria Ponte, que só existe durante o plano, recebe do Android o aviso de que a tela foi tocada (sem saber onde nem em qual app) e não bloqueia o seu toque.
+**Para a IA (conector do ChatGPT ou outra)**
+- **Toque do dono:** as instruções do conector e o `guia` agora dizem que, enquanto um plano roda, em qualquer nível (inclusive no Modo Independente), um toque do dono na tela para o agente e pausa a Ponte. Quando isso acontece, a IA não trata como falha, não repete o plano, diz o que já fez e o que faltou, e espera você tocar em «Retomar».
+- **Conector dormindo:** a IA sabe que, com a economia de bateria, o conector dorme depois de 15 minutos sem pedidos. Se uma chamada não chegar, ela pede para você dizer a palavra de ativação, abrir a Ponte ou tocar na notificação «Conector dormindo».
+- **`status` com campos novos:** `como_o_dono_para`, `ultima_parada` (por exemplo «Você tocou na tela: agente parado.») e `economia_do_tunel` (ligada, minutos até dormir e como acorda). A dica do `status` também muda quando a pausa veio do seu toque.
 
-**Testado:** testes automáticos da regra que separa o toque do dono dos gestos do agente. **Ainda não testado no celular:** nenhum celular estava no cabo; teste no S23 pedindo ao agente uma tarefa longa e tocando na tela no meio.
+**Para a IA ver isso:** no ChatGPT, use «Atualizar» nas ferramentas do conector.
 
 O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
 

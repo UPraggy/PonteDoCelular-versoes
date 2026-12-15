@@ -4,6 +4,15 @@ Cada versão tem uma seção `## X.Y.Z — data — título`. **A seção da ver
 
 Texto para quem usa a Ponte, sem segredo e sem dado pessoal. O que foi testado e o que ainda não foi fica dito em cada versão.
 
+## 0.35.1 — 15/12/2026 — O conector explica o toque do dono e o conector dormindo
+
+**Para a IA (conector do ChatGPT ou outra)**
+- **Toque do dono:** as instruções do conector e o `guia` agora dizem que, enquanto um plano roda, em qualquer nível (inclusive no Modo Independente), um toque do dono na tela para o agente e pausa a Ponte. Quando isso acontece, a IA não trata como falha, não repete o plano, diz o que já fez e o que faltou, e espera você tocar em «Retomar».
+- **Conector dormindo:** a IA sabe que, com a economia de bateria, o conector dorme depois de 15 minutos sem pedidos. Se uma chamada não chegar, ela pede para você dizer a palavra de ativação, abrir a Ponte ou tocar na notificação «Conector dormindo».
+- **`status` com campos novos:** `como_o_dono_para`, `ultima_parada` (por exemplo «Você tocou na tela: agente parado.») e `economia_do_tunel` (ligada, minutos até dormir e como acorda). A dica do `status` também muda quando a pausa veio do seu toque.
+
+**Para a IA ver isso:** no ChatGPT, use «Atualizar» nas ferramentas do conector.
+
 ## 0.35.0 — 15/12/2026 — Tocou na tela, o agente para
 
 **Novo**
